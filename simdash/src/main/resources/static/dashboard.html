@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SimDash · Mobile 6</title>
+  <link rel="stylesheet" href="audi_r3_gt3.css?v=mobile6">
+  <script src="script.js?v=mobile6" defer></script>
+</head>
+<body>
+  <div id="connection" role="status">Connect</div>
+
+  <video id="waiting-video" autoplay loop muted playsinline>
+    <source src = "lava_loop_16x9.mp4" type="video/mp4">
+  </video>
+  <main class="dashboard-shell">
+    <section class="dashboard" aria-label="Racing dashboard">
+
+      <div class="top-row">
+
+        <div class="metric metric-small accent-blue">
+          <span class="metric-label">TC</span>
+          <strong class="metric-value" id="tc-value">0</strong>
+        </div>
+      
+        <div class="metric metric-small accent-violet">
+          <span class="metric-label">MAP</span>
+          <strong class="metric-value" id="map-value">0</strong>
+        </div>
+
+        <div class="metric metric-small accent-pink">
+          <span class="metric-label">TCC</span>
+          <strong class="metric-value" id="tcc-value">0</strong>
+        </div>
+
+        <div class="gear-panel">
+          <span class="metric-label">gear</span>
+          <strong class="gear-value" id="gear-value">0</strong>
+        </div>
+
+        <div class="metric metric-small accent-green">
+          <span class="metric-label">APS</span>
+          <strong class="metric-value" id="aps-value">0</strong>
+        </div>
+
+        <div class="metric metric-small accent-gray">
+          <span class="metric-label">S12</span>
+          <strong class="metric-value" id="s12-value">0</strong>
+        </div>
+
+        <div class="metric metric-small accent-red">
+          <span class="metric-label">ABS</span>
+          <strong class="metric-value" id="abs-value">0</strong>
+        </div>
+
+      </div>
+
+      <div class="main-row">
+
+        <div class="metric speed-panel">
+          <span class="metric-label">km/h</span>
+          <strong class="speed-value" id="speed-value">0</strong>
+        </div>
+
+        <div class="metric rpm-panel">
+          <span class="metric-label">rpm</span>
+          <strong class="rpm-value" id="rpm-value">0</strong>
+        </div>
+
+      </div>
+
+      <div class="timing-row">
+
+        <div class="metric timing-panel">
+          <span class="metric-label">laptime</span>
+          <strong class="timing-value" id="laptime-value">0</strong>
+        </div>
+
+        <div class="metric timing-panel">
+          <span class="metric-label">diff</span>
+          <strong class="timing-value" id="diff-value">0</strong>
+        </div>
+
+      </div>
+
+      <div class="bottom-row">
+
+        <div class="metric bottom-metric">
+          <span class="metric-label">gearbox °C</span>
+          <strong class="bottom-value" id="tgear-value">0</strong>
+        </div>
+
+        <div class="metric bottom-metric">
+          <span class="metric-label">oil °C</span>
+          <strong class="bottom-value" id="toil-value">0</strong>
+        </div>
+
+        <div class="metric bottom-metric">
+          <span class="metric-label">water °C</span>
+          <strong class="bottom-value" id="tmot-value">0</strong>
+        </div>
+
+        <div class="metric bottom-metric">
+          <span class="metric-label">fuel lap (L)</span>
+          <strong class="bottom-value" id="fuel-lap-value">0</strong>
+        </div>
+
+        <div class="metric bottom-metric">
+          <span class="metric-label">fuel used (L)</span>
+          <strong class="bottom-value" id="fuel-used-value">0</strong>
+        </div>
+
+      </div>
+      
+    </section>
+  </main>
+</body>
+</html>

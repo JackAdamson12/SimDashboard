@@ -1,0 +1,342 @@
+*
+{
+    box-sizing: border-box;
+}
+
+
+html
+{
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body
+{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101112;
+    color: #17191b;
+}
+
+
+.dashboard-shell
+{
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+}
+
+
+.dashboard
+{
+    width: 100%;
+    height: 100%;
+    background: #b8b8b8;
+    padding: 5px;
+    display: grid;
+    grid-template-rows: 1fr 1.4fr 1.3fr 1fr;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.top-row,
+.main-row,
+.timing-row,
+.bottom-row
+{
+    display: grid;
+    gap: 5px;
+}
+
+
+.top-row
+{
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.main-row
+{
+    grid-template-columns: 1fr 1fr;
+}
+
+
+.timing-row
+{
+    grid-template-columns: 1fr 1fr;
+}
+
+
+.bottom-row
+{
+    grid-template-columns: repeat(5, 1fr);
+}
+
+
+.dashboard > div,
+.metric,
+.gear-panel
+{
+    min-height: 0;
+    min-width: 0;
+}
+
+
+.metric,
+.gear-panel
+{
+    background: #c0c0c0;
+    border: 2px solid #424548;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.accent-blue
+{
+    border-color: #6879a7;
+}
+
+.accent-violet
+{
+    border-color: #9173a4;
+}
+
+.accent-pink
+{
+    border-color: #9c7896;
+}
+
+.accent-green
+{
+    border-color: #6a9c78;
+}
+
+.accent-gray
+{
+    border-color: #74777a;
+}
+
+.accent-red
+{
+    border-color: #a76c6c;
+}
+
+.speed-panel
+{
+    background: #119d27;
+    border-color: #286d32;
+}
+
+
+.dashboard strong,
+.metric-label
+{
+    line-height: 1.08;
+    white-space: nowrap;
+}
+
+.metric-label
+{
+    font-size: 3vmin;
+}
+
+.metric-value
+{
+    font-size: 6vmin;
+}
+
+.gear-value
+{
+    font-size: 12vmin;
+}
+
+.speed-value
+{
+    font-size: 12vmin;
+}
+
+.rpm-value
+{
+    font-size: 10vmin;
+}
+
+.timing-value
+{
+    font-size: 8vmin;
+}
+
+.bottom-value
+{
+    font-size: 6vmin;
+}
+
+
+
+#waiting-video
+{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    z-index: 100;
+}
+
+
+#connection
+{
+    position: fixed;
+    z-index: 110;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font: 15px Arial, sans-serif;
+    color: white;
+    background: #101112ed;
+    padding: 12px 16px;
+    border-radius: 10px;
+    width: max-content;
+    max-width: 88%;
+}
+
+
+@media (orientation: landscape)
+{
+    .main-row
+    {
+        padding: 0 8%;
+    }
+
+
+    .bottom-value
+    {
+        font-size: min(5.5vmin, 4vw);
+    }
+
+    .metric-label
+    {
+        font-size: min(3.2vmin, 2.45vw);
+    }
+
+    .timing-value
+    {
+        font-size: min(8vmin, 7vw);
+    }
+
+    .rpm-value
+    {
+        font-size: min(10vmin, 10vw);
+    }
+}
+
+
+@media (orientation: landscape) and (max-height: 520px)
+{
+    .dashboard,
+    .dashboard > div
+    {
+        gap: 3px;
+    }
+
+    .dashboard
+    {
+        padding: 3px;
+    }
+
+
+    .metric-label
+    {
+        font-size: clamp(9px, 3.8vmin, 14px);
+    }
+
+    .gear-value
+    {
+        font-size: 10vmin;
+    }
+
+    .metric,
+    .gear-panel
+    {
+        border-width: 1px;
+    }
+}
+
+
+@media (orientation: portrait)
+{
+    .dashboard
+    {
+        grid-template-rows: 2.6fr 1.35fr 1fr 1.65fr;
+    }
+
+    .top-row
+    {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 1.25fr 1fr 1fr;
+    }
+
+
+    .gear-panel
+    {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+
+    .bottom-row
+    {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .bottom-row > div
+    {
+        grid-column: span 2;
+    }
+
+
+    .bottom-row > div:nth-child(4),
+    .bottom-row > div:nth-child(5)
+    {
+        grid-column: span 3;
+    }
+
+    .metric-label
+    {
+        font-size: min(3.6vw, 2.4vh);
+    }
+
+    .metric-value,
+    .bottom-value
+    {
+        font-size: min(6vw, 4.5vh);
+    }
+
+    .gear-value
+    {
+        font-size: min(14vw, 8vh);
+    }
+
+    .speed-value
+    {
+        font-size: 13vw;
+    }
+
+    .rpm-value
+    {
+        font-size: 11vw;
+    }
+
+    .timing-value
+    {
+        font-size: 6.5vw;
+    }
+}
